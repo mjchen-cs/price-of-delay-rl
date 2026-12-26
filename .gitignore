@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.nbi
+*.nbc
+src_*/
+figures/
+new_results/
+.DS_Store
