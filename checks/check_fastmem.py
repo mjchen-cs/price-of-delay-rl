@@ -7,8 +7,8 @@ def coup(p,q,c):
     for i in range(n): m=np.zeros((n,n)); m[i]=1; A.append(m.ravel()); b.append(p[i])
     for j in range(n): m=np.zeros((n,n)); m[:,j]=1; A.append(m.ravel()); b.append(q[j])
     return linprog(c.ravel(),A_eq=np.array(A),b_eq=b,bounds=(0,None),method='highs').fun
-def trial(seed):
-    r=np.random.default_rng(seed); S=3; A=2; D=int(r.integers(2,5)); m=int(r.integers(1,D)); H=int(r.integers(D+1,8)); rho=r.choice([0,.2,.5,.9]); nc=r.choice([1,1,2])
+def trial(seed,full=False):
+    r=np.random.default_rng(seed); S=3; A=2; D=int(r.integers(2,5)); m=int(r.integers(1,D)); m=D if full else m; H=int(r.integers(D+1,8)); rho=r.choice([0,.2,.5,.9]); nc=r.choice([1,1,2])
     R=r.random((S,A))
     P=np.zeros((S,A,S))
     for a in range(A):
@@ -77,6 +77,7 @@ def trial(seed):
                     else: new[(s,q2)]=new.get((s,q2),0)+p*pa[c]
         if h+1-hp>D-m: hp+=1
         occ=new; Eg.append(g)
+    if full: assert max(np.abs(Eg))<1e-9   # m=D: the true state is used, no planning loss
     tele=sum(Eg)+3*H*bvis.sum(); reg=VsD-val; assert reg<=tele+1e-9 and U[1][0].max()-val<=tele+1e-9
     for h in range(1,H-m+1):
         bd=4*H*(eta+2*bvis[h:h+m].sum()+bvis[max(1,h-(D-m)):h].sum()); assert Eg[h-1]<=bd+1e-9,(seed,h,Eg[h-1],bd)
@@ -84,3 +85,5 @@ def trial(seed):
     return reg,tele,fin,VsD-val if eps==0 else 0, max((Eg[h-1]/(4*H*(eta+2*bvis[h:h+m].sum()+bvis[max(1,h-(D-m)):h].sum())+1e-300) for h in range(1,H-m+1)),default=0)
 if __name__=='__main__':
     n=int(sys.argv[1]) if len(sys.argv)>1 else 300; z=np.array([trial(i) for i in range(n)]); print('instances',n,'violations 0; min regret %.4f, max regret/bound %.3f, max gap/bound %.3f'%(z[:,0].min(),(z[:,0]/np.maximum(z[:,2],1e-9)).max(),z[:,4].max()))
+    for i in range(n//3): trial(10**6+i,True)
+    print('m=D:',n//3,'instances, violations 0')

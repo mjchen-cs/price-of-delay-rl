@@ -4,7 +4,7 @@ Code and raw results for the anonymous submission. The repository contains the s
 
 ## Setup
 
-Python 3.13 was used. 
+Python 3.13 was used. No GPU is needed.
 
 ```bash
 pip install -r requirements.txt
@@ -24,7 +24,8 @@ bash reproduce_figures.sh        # writes to figures/
 | `appendix_tables.tex` | Tables 9 to 14 |
 | `size_table.tex` | Table 15 |
 | `summary.txt` | values for Tables 16 and 17, Figures 1(b) and 3(a) |
-| `fastmem_tables.txt` | Tables 8, 18, 19, 20 |
+| `fastmem_tables.txt` | Tables 8, 18, 19, 20, 21 |
+| `openmem_tables.txt` | Tables 22, 23 |
 
 ## Rerun the experiments
 
@@ -32,7 +33,7 @@ bash reproduce_figures.sh        # writes to figures/
 
 | Script in `experiments/` | Content |
 |---|---|
-| `separation.py`, `separation_adaptive.py` | separation instance (Theorem 5.5), varying delay and varying number of episodes |
+| `separation.py`, `separation_adaptive.py` | separation instance (Theorem 5.4), varying delay and varying number of episodes |
 | `random_mdp.py` | random MDPs with uniform forgetting |
 | `tracking.py` | remote tracking |
 | `certificate.py` | accuracy of the certificate |
@@ -40,6 +41,8 @@ bash reproduce_figures.sh        # writes to figures/
 | `curves.py` | cumulative regret curves, UCBVI-Delayed, first-moment certificate |
 | `longrun.py` | up to 10^10 episodes, other numbers of states and actions |
 | `fastmem.py`, `fastmem_time.py` | FastMem for D=10 and for delays up to 80, time per policy update |
+| `fastmem_adaptive.py` | FastMem that chooses m from data (doubling rule) |
+| `openmem.py` | OpenMem on the three main tasks, for other m, for H=100, and on the task with persistent disturbances |
 
 Method names in the code: `union` = MVP-Delayed, `ada2` or `adapt2` = AdaMem, `ada1` or `adapt` = AdaMem with the first moment, `trunc` = TruncMem, `ucbvi` = UCBVI-Delayed. In `first_*.json`, `ada2` denotes the first-moment variant, because these runs use a modified copy of `tracking.py`.
 
@@ -57,6 +60,8 @@ bash run_checks.sh
 | `check_coupling.py` | properties of the coupling distance (Lemma B.1, Example B.2) |
 | `check_random_mdp.py`, `check_tracking.py` | implementation checks for the two main environments |
 | `check_fastmem.py` | every step of the regret proof of FastMem |
+| `check_openmem.py` | near-optimality of action sequences, optimism, on-policy decomposition and planner of OpenMem (Appendix H) |
+| `check_hardness.py` | value and forgetting rate of the 3-SAT instance (Theorem 5.7, Lemma I.1) |
 
 ## Results
 

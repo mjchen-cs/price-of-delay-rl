@@ -7,4 +7,5 @@ python $P/main_table.py $R $R/curves table_main.tex > /dev/null
 python $P/appendix_tables.py $R $R/ablation appendix_tables.tex > summary.txt
 python $P/size_table.py $R > size_table.tex
 python $P/fastmem_tables.py $R > fastmem_tables.txt
+python $P/openmem_tables.py $R > openmem_tables.txt
 echo "done, see figures/"

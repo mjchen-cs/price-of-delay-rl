@@ -11,9 +11,13 @@ R=(2,3,5); T=(1,2,4); S={'adapt':'first','adapt2':'ada'}; r={'ada1':'first','ada
 E=[('Separation, $D=16$',{**load(C+'/separation_adaptive.json',T,ren=S),**load(CU+'/ucb_sep.json',T)}),
    (r'Random MDP, $\rho=0.1$',{**load(C+'/random_mdp_rho01.json',R,ren=r),**load(CU+'/ucb_rand.json',R,.1)}),
    (r'Tracking, $D=10$',{**load(C+'/tracking.json',T,ren=r),**load(CU+'/ucb_track.json',T),**load(CU+'/first_track.json',T,ren={'ada2':'first'})})]
+OM={'separation':1,'random':8,'tracking':10}
+for (_,g),t in zip(E,OM):
+    for e in json.load(open(C+'/openmem.json')):
+        if e[0]==t and e[2]==OM[t] and e[1] in K: g.setdefault(('open',e[1],e[3]),[]).append(e[5]/e[1]**.5)
 def w(g,m,k): v=max((g[x] for x in g if x[0]==m and x[1]==k),key=np.mean); return np.mean(v),np.std(v,ddof=1)/len(v)**.5
-M=[('ucbvi',r'\ucb{}'),('union',r'\mvp{}'),('ada',r'\alg{} (ours)'),('first',r'\alg{}, first moment'),('trunc',r'\alt{} (oracle)')]; o=[]
-best={(i,k):min(w(g,m,k)[0] for m in('ucbvi','union','first','ada')) for i,(_,g) in enumerate(E) for k in K}
+M=[('ucbvi',r'\ucb{}'),('union',r'\mvp{}'),('ada',r'\alg{} (ours)'),('open',r'\opm{} (ours)'),('first',r'\alg{}, first moment'),('trunc',r'\alt{} (oracle)')]; o=[]
+best={(i,k):min(w(g,m,k)[0] for m in('ucbvi','union','first','ada','open')) for i,(_,g) in enumerate(E) for k in K}
 for m,n in M:
     c=[]
     for i,(_,g) in enumerate(E):

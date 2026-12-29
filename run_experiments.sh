@@ -14,3 +14,7 @@ python longrun.py $O/longrun .
 python fastmem.py exact $O/fastmem_exact.json
 python fastmem.py long $O/fastmem_long.json
 python fastmem_time.py . $O/fastmem_time.json
+python fastmem_adaptive.py $O/fastmem_adaptive.json
+python openmem.py $O/openmem.json
+python openmem.py $O/openmem_c2.json c2
+python openmem.py time
