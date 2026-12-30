@@ -24,7 +24,7 @@ def value(P,R,D,H):
 if __name__=='__main__':
     n_i=int(sys.argv[1]) if len(sys.argv)>1 else 60; r=np.random.default_rng(0); un=0
     for t in range(n_i):
-        n=int(r.integers(3,6)); M=int(r.integers(2,40)); D=n+int(r.integers(0,3)); H=max(D,n+2)+int(r.integers(0,3)); tau=n+1+2*r.random()
+        n=int(r.integers(3,6)); M=int(r.integers(2,40)); D=n+int(r.integers(0,3)); H=max(D,n+2)+int(r.integers(0,3)); tau=2+6*r.random()
         cl=[{(int(i),int(r.integers(2))) for i in r.choice(np.arange(1,n+1),3,replace=False)} for _ in range(M)]
         best=max(sum(any((i+1,x[i]) in c for i in range(n)) for c in cl) for x in itertools.product((0,1),repeat=n))/M; un+=best<1
         P,R=instance(n,cl,D,tau); rho=1-1/tau; assert np.allclose(P.sum(-1),1)

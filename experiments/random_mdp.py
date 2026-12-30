@@ -4,7 +4,7 @@ Methods: union  = MVP-Delayed bonus; ada1 = AdaMem, first-moment certificate E[d
 usage: random_mdp.py out.json seeds rho[,rho] methods [first seed]"""
 import numpy as np, sys, json, time
 from multiprocessing import Pool
-S,A,D,H=12,2,8,16; C1,C2,IOTA,CB=1.0,.05,1.0,.5; LN=np.log(A); LD=D*LN+IOTA; NQ=A**D; GROW=.15
+S,A,D,H=12,2,8,16; B=S; C1,C2,IOTA,CB=1.0,.05,1.0,.5; LN=np.log(A); LD=D*LN+IOTA; NQ=A**D; GROW=.15
 Lm=np.array([m*LN+IOTA for m in range(D+1)])
 def env(rho,g,seed):
     z=np.random.default_rng(seed+9); r=np.zeros((S,A)); r[:S//2]=1; Q=np.zeros((S,A,S))
@@ -20,7 +20,7 @@ def couple(P):
     return d
 def cert(Ph,N,power):
     """kb[m][s,a,w], w=y_{1:m}"""
-    be=np.where(N>0,np.minimum(1,CB*np.sqrt(S*IOTA/np.maximum(N,1))),1); d=couple(Ph); e=np.zeros((1,S)); out=[]
+    be=np.where(N>0,np.minimum(1,CB*np.sqrt(B*IOTA/np.maximum(N,1))),1); d=couple(Ph); e=np.zeros((1,S)); out=[]
     for m in range(D):
         if m: e=np.minimum(1,be.T[:,None]+np.einsum('asi,wi->aws',Ph.transpose(1,0,2),e)).reshape(-1,S)
         t=np.minimum(1,d[m]+e[:,:,None]+e[:,None])**power
@@ -48,7 +48,7 @@ def run(a):
         elif me=='trunc': tails=[np.full((S*A,NQ),1.)*min(H,tau*rho**m)*C1*np.sqrt(LD/n)+C2*H*LD/n for m in range(D)]
         cnt=np.zeros(D+1)
         def bonus(v,h):
-            L=min(LD,S*IOTA); b=np.maximum(C1*np.sqrt(v*L/n),C2*H*L/n); b0=b
+            L=min(LD,B*IOTA); b=np.maximum(C1*np.sqrt(v*L/n),C2*H*L/n); b0=b
             if me!='union':
                 for m in range(D):
                     c=np.maximum(C1*np.sqrt(v*Lm[m]/n),C2*H*Lm[m]/n)+(tails[m] if h+m<H else C2*H*LD/n); b=np.minimum(b,c)

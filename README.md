@@ -1,10 +1,10 @@
-
+# What Is the Price of Delay in Reinforcement Learning? Paying Only for the Memory That Remains
 
 Code and raw results for the anonymous submission. The repository contains the simulations, the numerical checks of the lemmas, and the scripts that produce all figures and result tables.
 
 ## Setup
 
-Python 3.13 was used.
+Python 3.13 was used. No GPU is needed.
 
 ```bash
 pip install -r requirements.txt
@@ -41,8 +41,10 @@ bash reproduce_figures.sh        # writes to figures/
 | `curves.py` | cumulative regret curves, UCBVI-Delayed, first-moment certificate |
 | `longrun.py` | up to 10^10 episodes, other numbers of states and actions |
 | `fastmem.py`, `fastmem_time.py` | FastMem for D=10 and for delays up to 80, time per policy update |
-| `fastmem_adaptive.py` | FastMem that chooses m from data (doubling rule) |
+| `fastmem_adaptive.py` | FastMem that chooses m from data (doubling rule, Appendix G.5) |
 | `openmem.py` | OpenMem on the three main tasks, for other m, for H=100, and on the task with persistent disturbances |
+| `openmem_auto.py` | OpenMem without prior knowledge (Algorithm 4): m is chosen from data, with AdaMem as fallback |
+| `vehicle.py` | larger task: remote driving with S=810, slow and fast stabilizer (Appendix J.7) |
 
 Method names in the code: `union` = MVP-Delayed, `ada2` or `adapt2` = AdaMem, `ada1` or `adapt` = AdaMem with the first moment, `trunc` = TruncMem, `ucbvi` = UCBVI-Delayed. In `first_*.json`, `ada2` denotes the first-moment variant, because these runs use a modified copy of `tracking.py`.
 
@@ -59,8 +61,9 @@ bash run_checks.sh
 | `check_kl.py` | divergence of the two priors (Lemma D.3) |
 | `check_coupling.py` | properties of the coupling distance (Lemma B.1, Example B.2) |
 | `check_random_mdp.py`, `check_tracking.py` | implementation checks for the two main environments |
-| `check_fastmem.py` | every step of the regret proof of FastMem |
+| `check_fastmem.py` | every step of the regret proof of FastMem (Appendix G) |
 | `check_openmem.py` | near-optimality of action sequences, optimism, on-policy decomposition and planner of OpenMem (Appendix H) |
+| `check_unknown_memory.py` | optimism of OpenMem without prior knowledge, in MDPs that need not forget (Lemma H.8, Appendix H.5) |
 | `check_hardness.py` | value and forgetting rate of the 3-SAT instance (Theorem 5.7, Lemma I.1) |
 
 ## Results

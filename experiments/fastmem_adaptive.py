@@ -1,4 +1,4 @@
-"""Exp 11. FastMem that chooses the short delay m from data (doubling rule of Section 5.4).
+"""Exp 11. FastMem that chooses the short delay m from data (doubling rule of Appendix G.5).
 After each batch of episodes, the planning loss g_h = V_h(s_h,w_h) - Q_h(s_h,w_h,a_{h+m}) is computed from the observed trajectories. If the loss
 accumulated with the current m exceeds the bonuses accumulated so far, m is doubled (1,2,4,...,D). No parameter of the forgetting is given.
 tracking  : instances, gaps and seeds of tracking.py (noise forgotten quickly, small m suffices)

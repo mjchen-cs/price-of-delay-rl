@@ -25,9 +25,9 @@ def classes(M):
     nxt=-np.ones((S,A),int)
     for x,a,ys in X: nxt[lab[x],a]=lab[ys[0]]
     return lab,nxt
-def plan(phi,lab,nxt,m,H,x0):
+def plan(phi,lab,nxt,m,H,x0,top=1.):
     """action sequence that maximizes the optimistic open-loop value, and this value"""
-    u,lab=np.unique(lab,return_inverse=True); S=len(u); A=phi[0].shape[1]; W=A**m; G=np.ones((S+1,W*A)); w=np.arange(W); w1=w//(W//A)   # row S: unknown block
+    u,lab=np.unique(lab,return_inverse=True); S=len(u); A=phi[0].shape[1]; W=A**m; G=np.full((S+1,W*A),top); w=np.arange(W); w1=w//(W//A)   # row S: unknown block
     for b in range(S): G[b]=phi[m][lab==b].min(0)
     nx=np.full((S+1,A),S); nx[:S]=np.where(nxt[u]>=0,np.searchsorted(u,nxt[u]),S); V=np.zeros((S+1,W)); pol=[]; ws=(w[:,None]*A+np.arange(A)); sh=ws%W; NX=nx[:,w1]
     for h in range(H-m,0,-1): Q=G[:,ws]+V[NX[:,:,None],sh[None]]; pol.append(Q.argmax(-1)); V=Q.max(-1)

@@ -8,4 +8,5 @@ python $P/appendix_tables.py $R $R/ablation appendix_tables.tex > summary.txt
 python $P/size_table.py $R > size_table.tex
 python $P/fastmem_tables.py $R > fastmem_tables.txt
 python $P/openmem_tables.py $R > openmem_tables.txt
+python $P/vehicle_tables.py $R > vehicle_tables.txt
 echo "done, see figures/"

@@ -15,9 +15,11 @@ OM={'separation':1,'random':8,'tracking':10}
 for (_,g),t in zip(E,OM):
     for e in json.load(open(C+'/openmem.json')):
         if e[0]==t and e[2]==OM[t] and e[1] in K: g.setdefault(('open',e[1],e[3]),[]).append(e[5]/e[1]**.5)
+    for e in json.load(open(C+'/openmem_auto.json')):
+        if e[0]==t and e[1] in K: g.setdefault(('auto',e[1],e[3]),[]).append(e[5]/e[1]**.5)
 def w(g,m,k): v=max((g[x] for x in g if x[0]==m and x[1]==k),key=np.mean); return np.mean(v),np.std(v,ddof=1)/len(v)**.5
-M=[('ucbvi',r'\ucb{}'),('union',r'\mvp{}'),('ada',r'\alg{} (ours)'),('open',r'\opm{} (ours)'),('first',r'\alg{}, first moment'),('trunc',r'\alt{} (oracle)')]; o=[]
-best={(i,k):min(w(g,m,k)[0] for m in('ucbvi','union','first','ada','open')) for i,(_,g) in enumerate(E) for k in K}
+M=[('ucbvi',r'\ucb{}'),('union',r'\mvp{}'),('ada',r'\alg{} (ours)'),('open',r'\opm{} (ours)'),('auto',r'\opm{}, chosen $m$'),('first',r'\alg{}, first moment'),('trunc',r'\alt{} (oracle)')]; o=[]
+best={(i,k):min(w(g,m,k)[0] for m in('ucbvi','union','first','ada','open','auto')) for i,(_,g) in enumerate(E) for k in K}
 for m,n in M:
     c=[]
     for i,(_,g) in enumerate(E):
