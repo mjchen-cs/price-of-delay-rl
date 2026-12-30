@@ -1,4 +1,4 @@
-# What Is the Price of Delay in Reinforcement Learning? Paying Only for the Memory That Remains
+
 
 Code and raw results for the anonymous submission. The repository contains the simulations, the numerical checks of the lemmas, and the scripts that produce all figures and result tables.
 
