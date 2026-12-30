@@ -4,7 +4,7 @@ Code and raw results for the anonymous submission. The repository contains the s
 
 ## Setup
 
-Python 3.13 was used. No GPU is needed.
+Python 3.13 was used.
 
 ```bash
 pip install -r requirements.txt
